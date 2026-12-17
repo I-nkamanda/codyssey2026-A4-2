@@ -1,0 +1,231 @@
+{
+  "lexicon_terms": 287,
+  "film_terms": 45,
+  "extraction": {
+    "email": {
+      "n": 12,
+      "tp": 8,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.7272727272727273
+    },
+    "phone": {
+      "n": 12,
+      "tp": 10,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.9090909090909091
+    },
+    "date": {
+      "n": 12,
+      "tp": 10,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.9090909090909091
+    },
+    "amount": {
+      "n": 12,
+      "tp": 10,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.9090909090909091
+    },
+    "url": {
+      "n": 12,
+      "tp": 10,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.9090909090909091
+    }
+  },
+  "extraction_failures": [
+    {
+      "category": "email",
+      "text": "파트너 연락처 sales99@example.io입니다.",
+      "expected": [
+        "sales99@example.io"
+      ],
+      "found": []
+    },
+    {
+      "category": "email",
+      "text": "경고 수신자는 alarm%log@example.net입니다.",
+      "expected": [
+        "alarm%log@example.net"
+      ],
+      "found": []
+    },
+    {
+      "category": "email",
+      "text": "주소는 상담@예시.한국 으로 바뀌었습니다.",
+      "expected": [
+        "상담@예시.한국"
+      ],
+      "found": []
+    },
+    {
+      "category": "phone",
+      "text": "대표 번호는 1588-1234입니다.",
+      "expected": [
+        "1588-1234"
+      ],
+      "found": []
+    },
+    {
+      "category": "date",
+      "text": "회의는 24년 1월 15일입니다.",
+      "expected": [
+        "2024-01-15"
+      ],
+      "found": []
+    },
+    {
+      "category": "amount",
+      "text": "점심 비용은 50유로입니다.",
+      "expected": [
+        {
+          "value": 50,
+          "currency": "EUR"
+        }
+      ],
+      "found": []
+    },
+    {
+      "category": "url",
+      "text": "자료는 ftp://files.example.net/a.zip 입니다.",
+      "expected": [
+        "ftp://files.example.net/a.zip"
+      ],
+      "found": []
+    }
+  ],
+  "sentiment": {
+    "lexicon_only": {
+      "rows": 400,
+      "accuracy": 0.2475,
+      "macro_f1": 0.37816465211377714,
+      "neutral": 283,
+      "matrix": {
+        "negative": {
+          "negative": 37,
+          "positive": 14,
+          "neutral": 149
+        },
+        "positive": {
+          "negative": 4,
+          "positive": 62,
+          "neutral": 134
+        }
+      }
+    },
+    "with_rules": {
+      "rows": 400,
+      "accuracy": 0.2425,
+      "macro_f1": 0.3694650973781644,
+      "neutral": 283,
+      "matrix": {
+        "negative": {
+          "negative": 35,
+          "positive": 16,
+          "neutral": 149
+        },
+        "positive": {
+          "negative": 4,
+          "positive": 62,
+          "neutral": 134
+        }
+      }
+    }
+  },
+  "rule_examples": [
+    {
+      "text": "좋다",
+      "expected": "positive",
+      "lexicon_only": 1.0,
+      "with_rules": 1.0,
+      "label": "positive"
+    },
+    {
+      "text": "좋지 않다",
+      "expected": "negative",
+      "lexicon_only": 1.0,
+      "with_rules": -1.0,
+      "label": "negative"
+    },
+    {
+      "text": "안 좋다",
+      "expected": "negative",
+      "lexicon_only": 1.0,
+      "with_rules": -1.0,
+      "label": "negative"
+    },
+    {
+      "text": "좋지 않지 않다",
+      "expected": "positive",
+      "lexicon_only": 1.0,
+      "with_rules": 1.0,
+      "label": "positive"
+    },
+    {
+      "text": "나쁘지 않다",
+      "expected": "positive",
+      "lexicon_only": -1.0,
+      "with_rules": 1.0,
+      "label": "positive"
+    },
+    {
+      "text": "매우 좋다",
+      "expected": "positive",
+      "lexicon_only": 1.0,
+      "with_rules": 1.8,
+      "label": "positive"
+    },
+    {
+      "text": "아주 나쁘다",
+      "expected": "negative",
+      "lexicon_only": -1.0,
+      "with_rules": -1.7,
+      "label": "negative"
+    },
+    {
+      "text": "영화는 정말 재미있다",
+      "expected": "positive",
+      "lexicon_only": 1.0,
+      "with_rules": 1.5,
+      "label": "positive"
+    },
+    {
+      "text": "조금 지루하다",
+      "expected": "negative",
+      "lexicon_only": -1.0,
+      "with_rules": -0.65,
+      "label": "negative"
+    },
+    {
+      "text": "좋지는 않다",
+      "expected": "negative",
+      "lexicon_only": 1.0,
+      "with_rules": -1.0,
+      "label": "negative"
+    },
+    {
+      "text": "훌륭하다. 안 친절하다",
+      "expected": "neutral",
+      "lexicon_only": 2.0,
+      "with_rules": 0.0,
+      "label": "neutral"
+    },
+    {
+      "text": "안 나쁘다",
+      "expected": "positive",
+      "lexicon_only": -1.0,
+      "with_rules": 1.0,
+      "label": "positive"
+    }
+  ]
+}
